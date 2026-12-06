@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-wrapper">
+    <!-- ============================================================== -->
+    <!-- Container fluid  -->
+    <!-- ============================================================== -->
+    <div class="container-fluid">
+        <!-- ============================================================== -->
+        <!-- Bread crumb and right sidebar toggle -->
+        <!-- ============================================================== -->
+        <div class="row page-titles">
+            <div class="col-md-5 align-self-center">
+
+            </div>
+            <div class="col-md-7 align-self-center text-right">
+                <div class="d-flex justify-content-end align-items-center">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="javascript:void(0)">Home</a></li>
+                        <li class="breadcrumb-item active">Api Key</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <!-- ============================================================== -->
+        <!-- End Bread crumb and right sidebar toggle -->
+        <!-- ============================================================== -->
+        <!-- ============================================================== -->
+        <!-- Start Page Content -->
+        <!-- ============================================================== -->
+        <!-- Row -->
+        <div class="row">
+            <div class="col">
+                <div class="card">
+                    <div class="card-header bg-info">
+                        <h4 class="m-b-0 text-white">TEST MODE</h4>
+                    </div>
+                    <div class="card-body">
+
+                        <form action="" method="POST">
+                            <div class="form-body">
+                                <h3 class="card-title">Test Key</h3>
+                                <hr>
+                                <div class="row p-t-20">
+                                    <!-- <div class="col-md-6"> -->
+                                        <div class="form-group">
+                                            <label class="control-label">Api Key</label>
+                                            <input type="text" id="test-key" class="form-control"
+                                                placeholder="John doe" readonly value="{{ key.test }}">
+                                            <small class="form-control-feedback">Semua hasil pengecekan tidak akan disimpan dalam mode testing
+                                            </small> </div>
+                                    <!-- </div> -->
+                                    <!--/span-->
+
+                                    <!--/span-->
+                                </div>
+                                <!--/row-->
+
+                            </div>
+                            <div class="form-actions">
+                            <input type="submit" class="btn btn-success" name="generate-test" value="Generate Test Key">
+
+                            </div>
+                        </form>
+                    
+
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card">
+                    <div class="card-header bg-info">
+                        <h4 class="m-b-0 text-white">RELEASE MODE</h4>
+                    </div>
+                    <div class="card-body">
+
+                        <form action="" method="POST">
+                            <div class="form-body">
+                                <h3 class="card-title">Release Key</h3>
+                                <hr>
+                                <div class="row p-t-20">
+                                    <!-- <div class="col-md-6"> -->
+                                        <div class="form-group">
+                                            <label class="control-label">Api Key</label>
+                                            <input type="text" id="release-key" class="form-control"
+                                                placeholder="John doe" readonly value="{{ key.release }}">
+                                            <small class="form-control-feedback">Semua hasil pengecekan tidak akan disimpan dalam mode testing
+                                            </small> </div>
+                                    <!-- </div> -->
+                                    <!--/span-->
+
+                                    <!--/span-->
+                                </div>
+                                <!--/row-->
+
+                            </div>
+                            <div class="form-actions">
+                            <input type="submit" class="btn btn-success" name="generate-release" value="Generate Release Key">
+                            </div>
+                        </form>
+                    
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Row -->
+
+        <!-- Row -->
+     
+
+        <!-- Row -->
+        <!-- ============================================================== -->
+        <!-- End PAge Content -->
+        <!-- ============================================================== -->
+        <!-- ============================================================== -->
+        <!-- Right sidebar -->
+        <!-- ============================================================== -->
+        <!-- .right-sidebar -->
+
+        <!-- ============================================================== -->
+        <!-- End Right sidebar -->
+        <!-- ============================================================== -->
+    </div>
+    <!-- ============================================================== -->
+    <!-- End Container fluid  -->
+    <!-- ============================================================== -->
+</div>
+
+{% endblock %}

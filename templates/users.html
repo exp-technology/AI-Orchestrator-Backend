@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-wrapper">
+    <!-- ============================================================== -->
+    <!-- Container fluid  -->
+    <!-- ============================================================== -->
+    <div class="container-fluid">
+        <!-- ============================================================== -->
+        <!-- Bread crumb and right sidebar toggle -->
+        <!-- ============================================================== -->
+        <div class="row page-titles">
+            <div class="col-md-5 align-self-center">
+                {% if current_user.is_admin() %}
+                    {% if action == "add" %}
+
+                    <a href="{{ url_for('user', action='edit', id=current_user.user_id) }}" class="btn btn-success">Manage Akun</a>
+
+                    {% else %}
+                    <a href="{{ url_for('user', action='add') }}" class="btn btn-success">New User</a>
+
+                    {% endif %}
+                {% else %}
+                <h4 class="text-themecolor"></h4>
+
+                {% endif %}
+                
+            </div>
+            <div class="col-md-7 align-self-center text-right">
+                <div class="d-flex justify-content-end align-items-center">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="javascript:void(0)">Home</a></li>
+                        <li class="breadcrumb-item active">Manage Akun </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <!-- ============================================================== -->
+        <!-- End Bread crumb and right sidebar toggle -->
+        <!-- ============================================================== -->
+        <!-- ============================================================== -->
+        <!-- Start Page Content -->
+        <!-- ============================================================== -->
+        <!-- Row -->
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-header bg-info">
+                        {% if action == "add" %}
+                        <h4 class="m-b-0 text-white">New User</h4>
+
+                        {% else %}
+                        <h4 class="m-b-0 text-white">Manage Akun</h4>
+
+                        {% endif %}
+                    </div>
+                    <div class="card-body">
+                        <form action="" method="POST">
+                            <div class="form-body">
+                                <h3 class="card-title">AKUN</h3>
+                                <hr>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="control-label">Nama user</label>
+                                            {{ form.nama(id="firstName", class="form-control", placeholder="Nama User") }}
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+
+                                        <div class="form-group">
+                                            <label class="control-label">Username</label>
+                                            {{ form.username(id="username", class="form-control", placeholder="Username") }}
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+
+                                        <div class="form-group">
+                                            <label class="control-label">Email</label>
+                                            {{ form.email(id="email",type="email", class="form-control", placeholder="Email") }}
+                                        </div>
+                                    </div>
+                                    {% if current_user.is_admin() %}
+                                    <div class="col-md-6">
+
+                                        <div class="form-group">
+                                            <label class="control-label">Role</label>
+                                            {{ form.role(id="role", class="form-control", placeholder="Role") }}
+                                        </div>
+                                    </div>
+                                    {% endif %}
+                                    <div class="col-md-6">
+
+                                        <div class="form-group">
+                                            <label class="control-label">Password</label>
+                                            {% if action == "add" %}
+                                            {{ form.password(id="password", class="form-control", placeholder="Password", required="true") }}
+                                            {% else %}
+                                            {{ form.password(id="password", class="form-control", placeholder="Password") }}
+                                            {% endif %}
+
+                                        </div>
+                                    </div>
+              
+                                    <!--/span-->
+
+                                    <!--/span-->
+                                </div>
+                                <!--/row-->
+
+                            </div>
+                            <div class="form-actions">
+                                {{ form.submit(class="btn btn-success") }}
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Row -->
+
+        <!-- Row -->
+        {% if current_user.is_admin() %}
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-header bg-info">
+                        <h4 class="m-b-0 text-white">User List</h4>
+                    </div>
+                    <div class="card-body">
+                        <table class="table">
+                            <thead>
+                                <th>
+                                    no
+                                </th>
+                                <th>
+                                    Username
+                                </th>
+                                <th>Email</th>
+                                <th>actions</th>
+                            </thead>
+                            <tbody>
+                                {% for i in data %}
+                                <tr>
+                                    <td class="jsgrid-cell jsgrid-control-field jsgrid-align-center"
+                                        style="width: 50px;">
+                                        {{ loop.index }}
+
+                                    </td>
+                                    <td>
+                                        {{ i.username }}
+                                    </td>
+                                    <td>
+                                        {{ i.email }}
+
+                                    </td>
+                                    <td class="jsgrid-cell jsgrid-control-field jsgrid-align-center"
+                                        style="width: 50px;">
+                                        <a href="{{ url_for('user', action='edit', id=i.user_id) }}"
+                                            class="jsgrid-button jsgrid-edit-button" title="Edit"> <i
+                                                class="fa fa-edit"></i> </a>
+
+                                        <a href="{{ url_for('user', action='delete', id=i.user_id) }}"
+                                            class="jsgrid-button jsgrid-edit-button" title="Delete"> <i
+                                                class="fa fa-trash-alt"></i> </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Row -->
+        <!-- ============================================================== -->
+        <!-- End PAge Content -->
+        <!-- ============================================================== -->
+        <!-- ============================================================== -->
+        <!-- Right sidebar -->
+        <!-- ============================================================== -->
+        <!-- .right-sidebar -->
+
+        <!-- ============================================================== -->
+        <!-- End Right sidebar -->
+        <!-- ============================================================== -->
+    </div>
+    <!-- ============================================================== -->
+    <!-- End Container fluid  -->
+    <!-- ============================================================== -->
+</div>
+
+{% endblock %}
